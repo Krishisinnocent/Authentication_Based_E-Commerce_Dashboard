@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* typography.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* theme.css */
+:root {
+  --bg-main: #f8fafc;        /* page background */
+  --bg-card: #ffffff;       /* cards */
+  --bg-muted: #f1f5f9;      /* inputs, sections */
+
+  --text-primary: #0f172a;  /* main text */
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --primary: #6366f1;       /* indigo */
+  --primary-hover: #4f46e5;
+
+  --border: #e2e8f0;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+/* dark.css */
+.dark {
+  --bg-main: #020617;
+  --bg-card: #020617;
+  --bg-muted: #020617;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5f5;
+  --text-muted: #64748b;
+
+  --border: #1e293b;
+}
+
+@theme {
+  --font-primary: "Inter", sans-serif;
+
+  /* Map custom variables to Tailwind utilities */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  --color-bg-main: var(--bg-main);
+  --color-bg-card: var(--bg-card);
+  --color-bg-muted: var(--bg-muted);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border-custom: var(--border);
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
