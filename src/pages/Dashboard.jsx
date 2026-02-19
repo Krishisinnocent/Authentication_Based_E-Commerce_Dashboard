@@ -2,10 +2,32 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { ShoppingBag, ShoppingCart, User, Clock, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Carousel from '../components/Carousel';
 
 const Dashboard = () => {
     const { user } = useAuth();
     const [timeLeft, setTimeLeft] = useState('');
+
+    const dashboardSlides = [
+        {
+          title: "New Summer Collection",
+          description: "Explore the latest trends in fashion and accessories for this summer season.",
+          image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1600",
+          buttonText: "Shop Now"
+        },
+        {
+          title: "Tech Innovation Week",
+          description: "Get up to 40% off on premium laptops, gadgets, and smart home devices.",
+          image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=1600",
+          buttonText: "Learn More"
+        },
+        {
+          title: "Premium Lifestyle",
+          description: "Discover curated products designed to elevate your daily lifestyle experience.",
+          image: "https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&q=80&w=1600",
+          buttonText: "View Deals"
+        }
+    ];
 
     useEffect(() => {
         const calculateTimeLeft = () => {
@@ -53,6 +75,8 @@ const Dashboard = () => {
                     </div>
                 </div>
             </header>
+
+            <Carousel slides={dashboardSlides} />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {stats.map((stat) => (

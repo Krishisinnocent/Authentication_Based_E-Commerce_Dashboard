@@ -16,17 +16,18 @@ export const CartProvider = ({ children }) => {
     }, [cart]);
 
     const addToCart = (product) => {
-        setCart(prevCart => {
-            const existingItem = prevCart.find(item => item.id === product.id);
-            if (existingItem) {
-                toast.success(`Increased ${product.title} quantity`);
-                return prevCart.map(item =>
+        const existingItem = cart.find(item => item.id === product.id);
+        if (existingItem) {
+            setCart(prevCart =>
+                prevCart.map(item =>
                     item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-                );
-            }
+                )
+            );
+            toast.success(`Increased ${product.title} quantity`);
+        } else {
+            setCart(prevCart => [...prevCart, { ...product, quantity: 1 }]);
             toast.success(`${product.title} added to cart`);
-            return [...prevCart, { ...product, quantity: 1 }];
-        });
+        }
     };
 
     const removeFromCart = (productId) => {
